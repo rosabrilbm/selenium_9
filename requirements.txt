@@ -1,0 +1,14 @@
+# Dependencias del Proyecto - Sistema de Inventario
+
+# Framework Web
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Testing y Automation
+selenium==4.16.0
+
+# Web Drivers (opcional, se puede usar webdriver-manager)
+webdriver-manager==4.0.1
+
+# Utilidades
+python-dotenv==1.0.0

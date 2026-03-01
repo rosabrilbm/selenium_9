@@ -1,0 +1,297 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║   🚀 GUÍA DE EJECUCIÓN RÁPIDA - SISTEMA DE INVENTARIO                ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📋 TABLA DE CONTENIDO
+══════════════════════════════════════════════════════════════════════════
+1. Instalación de Dependencias
+2. Iniciar Aplicación Web
+3. Ejecutar Pruebas Automatizadas
+4. Ver Reportes
+5. Estructura del Proyecto
+
+══════════════════════════════════════════════════════════════════════════
+1️⃣  INSTALACIÓN DE DEPENDENCIAS
+══════════════════════════════════════════════════════════════════════════
+
+Opción A - Instalación Automática:
+──────────────────────────────────
+> python start.py
+
+    Luego selecciona opción: 1
+
+Opción B - Instalación Manual:
+──────────────────────────────
+> pip install -r requirements.txt
+
+Esto instalará:
+    ✓ Flask 3.0 (Framework web)
+    ✓ Selenium 4.16 (Automatización)
+    ✓ webdriver-manager (Gestión de drivers)
+
+══════════════════════════════════════════════════════════════════════════
+2️⃣  INICIAR APLICACIÓN WEB
+══════════════════════════════════════════════════════════════════════════
+
+Paso 1: Abrir terminal en el directorio del proyecto
+────────────────────────────────────────────────────
+cd c:\Users\rabri\Desktop\QA\s9
+
+Paso 2: Ejecutar aplicación
+────────────────────────────
+> python app.py
+
+Verás:
+════════════════════════════════════════════════════════════
+🚀 SERVIDOR DE INVENTARIO INICIADO
+════════════════════════════════════════════════════════════
+📦 Productos en inventario: 3
+🌐 URL: http://127.0.0.1:5000
+════════════════════════════════════════════════════════════
+
+Paso 3: Abrir navegador
+────────────────────────
+Ir a: http://127.0.0.1:5000
+
+🔥 IMPORTANTE: Dejar esta terminal ABIERTA mientras ejecutas las pruebas
+
+══════════════════════════════════════════════════════════════════════════
+3️⃣  EJECUTAR PRUEBAS AUTOMATIZADAS
+══════════════════════════════════════════════════════════════════════════
+
+Paso 1: Abrir NUEVA terminal (la otra sigue ejecutando la app)
+───────────────────────────────────────────────────────────────
+cd c:\Users\rabri\Desktop\QA\s9\tests
+
+Paso 2: Ejecutar pruebas con reportes
+──────────────────────────────────────
+> python run_tests_with_report.py
+
+O ejecutar pruebas simples:
+───────────────────────────
+> python test_inventory.py
+
+Las pruebas ejecutarán:
+─────────────────────────
+    ✅ test_01_create_product       - Crear nuevo producto
+    ✅ test_02_read_products         - Leer productos existentes
+    ✅ test_03_update_product        - Actualizar producto
+    ✅ test_04_delete_product        - Eliminar producto
+    ✅ test_05_form_validation       - Validar formulario
+
+══════════════════════════════════════════════════════════════════════════
+4️⃣  VER REPORTES
+══════════════════════════════════════════════════════════════════════════
+
+Después de ejecutar las pruebas, se genera:
+───────────────────────────────────────────
+
+📄 test_report_YYYYMMDD_HHMMSS.html
+
+Ubicación: c:\Users\rabri\Desktop\QA\s9\tests\
+
+Para ver el reporte:
+────────────────────
+1. Buscar archivo test_report_*.html
+2. Hacer doble clic para abrir en navegador
+3. Revisar:
+   ✓ Estadísticas generales
+   ✓ Gráfica de progreso
+   ✓ Detalles de cada prueba
+   ✓ Duración de ejecución
+
+══════════════════════════════════════════════════════════════════════════
+📁 ESTRUCTURA DEL PROYECTO
+══════════════════════════════════════════════════════════════════════════
+
+s9/
+│
+├── 📄 app.py                       ← Aplicación Flask principal
+├── 📄 requirements.txt             ← Dependencias
+├── 📄 README.md                    ← Documentación completa
+├── 📄 CASOS_DE_PRUEBA.md           ← Casos de prueba detallados
+├── 📄 INSTRUCCIONES.txt            ← Este archivo
+├── 📄 start.py                     ← Script de inicio rápido
+├── 📄 .gitignore                   ← Archivos a ignorar en git
+│
+├── 📁 templates/
+│   └── 📄 index.html               ← Interfaz web
+│
+└── 📁 tests/
+    ├── 📄 __init__.py              ← Paquete de pruebas
+    ├── 📄 test_inventory.py        ← Suite de pruebas Selenium
+    └── 📄 run_tests_with_report.py ← Generador de reportes
+
+══════════════════════════════════════════════════════════════════════════
+🎯 CASOS DE PRUEBA IMPLEMENTADOS
+══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TC-001: CREATE - Crear Nuevo Producto                              │
+├─────────────────────────────────────────────────────────────────────┤
+│ ✓ Llena formulario con datos válidos                               │
+│ ✓ Verifica que el producto se crea                                 │
+│ ✓ Comprueba que aparece en la tabla                                │
+│ ✓ Valida que el contador aumenta                                   │
+│                                                                     │
+│ Aserciones: 3                                                       │
+│ Esperas explícitas: 2                                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TC-002: READ - Leer Productos Existentes                           │
+├─────────────────────────────────────────────────────────────────────┤
+│ ✓ Verifica que la tabla existe                                     │
+│ ✓ Comprueba que hay productos                                      │
+│ ✓ Valida estructura de columnas                                    │
+│ ✓ Verifica botones de acción                                       │
+│                                                                     │
+│ Aserciones: 4                                                       │
+│ Esperas explícitas: 1                                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TC-003: UPDATE - Actualizar Producto Existente                     │
+├─────────────────────────────────────────────────────────────────────┤
+│ ✓ Crea producto de prueba                                          │
+│ ✓ Click en botón Editar                                            │
+│ ✓ Modifica datos del producto                                      │
+│ ✓ Verifica que los cambios se guardan                              │
+│ ✓ Comprueba que el nombre cambió                                   │
+│                                                                     │
+│ Aserciones: 4                                                       │
+│ Esperas explícitas: 1                                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TC-004: DELETE - Eliminar Producto                                 │
+├─────────────────────────────────────────────────────────────────────┤
+│ ✓ Crea producto para eliminar                                      │
+│ ✓ Click en botón Eliminar                                          │
+│ ✓ Maneja diálogo de confirmación                                   │
+│ ✓ Verifica que el producto desaparece                              │
+│ ✓ Comprueba que el contador disminuye                              │
+│                                                                     │
+│ Aserciones: 4                                                       │
+│ Manejo de Alerts: 1                                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TC-005: Validación de Formulario                                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ ✓ Intenta enviar formulario vacío                                  │
+│ ✓ Verifica validación HTML5                                        │
+│ ✓ Comprueba restricciones numéricas                                │
+│                                                                     │
+│ Aserciones: 3                                                       │
+│ JavaScript Executor: 1                                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+══════════════════════════════════════════════════════════════════════════
+✨ CARACTERÍSTICAS ESPECIALES
+══════════════════════════════════════════════════════════════════════════
+
+🎯 Esperas Inteligentes
+─────────────────────────
+✓ Esperas Implícitas (10s): Aplicadas globalmente
+✓ Esperas Explícitas (15s): Para elementos específicos
+✓ WebDriverWait: Sincronización robusta
+✓ Expected Conditions: Verificaciones inteligentes
+
+📸 Capturas de Pantalla
+───────────────────────
+✓ Screenshots automáticos en caso de error
+✓ Nombrados con timestamp
+✓ Guardados en directorio tests/
+
+📊 Reportes HTML
+────────────────
+✓ Diseño moderno con gradientes
+✓ Estadísticas visuales
+✓ Barra de progreso
+✓ Detalles de cada prueba
+✓ Duración de ejecución
+✓ Tasa de éxito
+
+🔍 Métodos Auxiliares
+─────────────────────
+✓ wait_for_element(): Espera elemento visible
+✓ wait_for_clickable(): Espera elemento clickeable
+✓ fill_product_form(): Llena formulario
+✓ find_product_row(): Busca producto en tabla
+✓ get_product_count(): Cuenta productos
+
+══════════════════════════════════════════════════════════════════════════
+❓ SOLUCIÓN DE PROBLEMAS
+══════════════════════════════════════════════════════════════════════════
+
+Problema: "ChromeDriver not found"
+─────────────────────────────────────
+Solución: El proyecto usa webdriver-manager que descarga
+         automáticamente el driver. Asegúrate de tener
+         internet durante la primera ejecución.
+
+Problema: "Address already in use"
+──────────────────────────────────
+Solución: El puerto 5000 está ocupado. Cambia el puerto
+         en app.py: app.run(port=5001)
+         Y actualiza en test_inventory.py: BASE_URL
+
+Problema: "Connection refused" en pruebas
+──────────────────────────────────────────
+Solución: Asegúrate de que Flask esté corriendo.
+         Debe estar en una terminal separada.
+
+Problema: Pruebas muy lentas
+────────────────────────────
+Solución: Reduce los tiempos de espera en test_inventory.py:
+         IMPLICIT_WAIT = 5
+         EXPLICIT_WAIT = 10
+
+══════════════════════════════════════════════════════════════════════════
+📚 DOCUMENTACIÓN ADICIONAL
+══════════════════════════════════════════════════════════════════════════
+
+📖 README.md
+────────────
+    Documentación completa del proyecto
+    Instalación detallada
+    Ejemplos de uso
+    Mejoras futuras
+
+📋 CASOS_DE_PRUEBA.md
+─────────────────────
+    Casos de prueba detallados
+    Pasos específicos
+    Datos de entrada
+    Resultados esperados
+    Aserciones implementadas
+
+══════════════════════════════════════════════════════════════════════════
+🎓 APRENDIZAJES CLAVE
+══════════════════════════════════════════════════════════════════════════
+
+✅ Configuración de Selenium WebDriver
+✅ Esperas implícitas vs explícitas
+✅ Manejo de elementos web
+✅ Aserciones en pruebas
+✅ Manejo de diálogos JavaScript
+✅ Scroll automático con JavaScript Executor
+✅ Generación de reportes HTML
+✅ Screenshots automáticos
+✅ Estructura de pruebas con unittest
+✅ Métodos auxiliares para reutilización
+
+══════════════════════════════════════════════════════════════════════════
+
+                      🚀 ¡LISTO PARA COMENZAR! 🚀
+
+══════════════════════════════════════════════════════════════════════════
+
+Paso siguiente: Ejecuta python start.py o sigue los pasos de este archivo
+
+¿Necesitas ayuda? Revisa README.md para documentación completa
+
+══════════════════════════════════════════════════════════════════════════
