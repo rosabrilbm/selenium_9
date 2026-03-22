@@ -27,6 +27,36 @@ Sistema completo de gestión de inventario con CRUD en memoria, interfaz web y s
 ## 📁 Estructura del Proyecto
 
 ```
+
+## ⚡ Pruebas de Rendimiento con k6
+
+Se agregó una práctica completa de rendimiento para la API del inventario.
+
+- Script principal: `k6/inventory_performance_test.js`
+- Ejecución rápida en Windows: `k6/run_k6.bat`
+- Guía y documentación de la práctica: `k6/PRACTICA_K6.md`
+
+### Ejecución rápida
+
+1. Inicia la app Flask:
+
+```bash
+python app.py
+```
+
+2. En otra terminal, ejecuta un escenario:
+
+```bash
+k6 run -e BASE_URL=http://127.0.0.1:5000 -e SCENARIO=load k6/inventory_performance_test.js
+```
+
+3. Para exportar resultados en JSON:
+
+```bash
+k6 run --out json=k6/results/load_result.json -e BASE_URL=http://127.0.0.1:5000 -e SCENARIO=load k6/inventory_performance_test.js
+```
+
+Revisa la guía `k6/PRACTICA_K6.md` para el flujo completo, análisis, conclusiones y recomendaciones.
 s9/
 │
 ├── app.py                          # Aplicación Flask principal
